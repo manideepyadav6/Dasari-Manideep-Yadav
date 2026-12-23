@@ -1,72 +1,1896 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta name="google-site-verification" content="cVJ9bptYnLtFcMYmGf7-ynoSnjwRCVnqf0HDiBHjA98" />
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Replace YOUR_VERIFICATION_CODE_HERE with the actual code from Google Search Console -->
-    <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE" />
-    <title>Dasari Manideep Yadav | Author & Creator</title>
-    <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
-        header { text-align: center; margin-bottom: 40px; }
-        h1 { margin-bottom: 5px; color: #111; }
-        .tagline { font-size: 1.2em; color: #555; }
-        section { background: #fff; padding: 25px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        h2 { border-bottom: 2px solid #eaeaea; padding-bottom: 8px; color: #222; }
-        ul { padding-left: 20px; }
-        li { margin-bottom: 10px; }
-        a { color: #0066cc; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dasari Manideep Yadav (Deep) — Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 for True 3D U R A V A S I Electric Guitar -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Inter, Noto Sans Telugu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=Noto+Sans+Telugu:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#06070a",
+            surface: "#0d1017",
+            silverIce: "#dbe7f5",
+            crimsonGlow: "#c81d37",
+            goldAccent: "#d4af37"
+          },
+          fontFamily: {
+            display: ["Cinzel", "serif"],
+            serif: ["Cormorant Garamond", "serif"],
+            sans: ["Inter", "system-ui", "sans-serif"],
+            telugu: ["Noto Sans Telugu", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #06070a;
+      --silver-ice: #dbe7f5;
+      --crimson-glow: #c81d37;
+      --gold-accent: #d4af37;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #e6ecf5;
+      font-family: "Inter", system-ui, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 100%;
+    }
+
+    /* Ambient Vignette & Cursor Spotlight */
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background: radial-gradient(circle at 50% 42%, transparent 38%, rgba(3, 4, 7, 0.78) 100%);
+    }
+
+    .cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: radial-gradient(
+        560px circle at var(--mx, 50%) var(--my, 35%),
+        rgba(219, 231, 245, 0.065),
+        transparent 62%
+      );
+      transition: background 0.08s linear;
+    }
+
+    /* Typography Tracking */
+    .eyebrow {
+      font-family: "Inter", sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    /* Glassmorphic Surfaces & Rim Lighting */
+    .glass-nav {
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(219, 231, 245, 0.09);
+    }
+
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(219, 231, 245, 0.07), rgba(13, 16, 23, 0.68));
+      border: 1px solid rgba(219, 231, 245, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-pill:hover {
+      border-color: rgba(219, 231, 245, 0.45);
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 26px rgba(219, 231, 245, 0.1);
+    }
+
+    .atelier-card {
+      background: linear-gradient(160deg, rgba(16, 20, 30, 0.88), rgba(9, 11, 16, 0.94));
+      border: 1px solid rgba(219, 231, 245, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .atelier-card:hover {
+      border-color: rgba(219, 231, 245, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 30px 70px rgba(0, 0, 0, 0.72), 0 0 35px rgba(219, 231, 245, 0.06);
+    }
+
+    .crimson-card {
+      border-color: rgba(200, 29, 55, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 160, 175, 0.14), 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 42px rgba(200, 29, 55, 0.16);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Interactive Hardcover Books */
+    .book-stage {
+      perspective: 1400px;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 280px;
+      height: 410px;
+      transform-style: preserve-3d;
+      transform: rotateY(-18deg) rotateX(6deg);
+      transition: transform 0.28s ease-out;
+      cursor: pointer;
+    }
+
+    @media (min-width: 640px) {
+      .book-3d {
+        width: 310px;
+        height: 450px;
+      }
+    }
+
+    .book-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px 10px 10px 3px;
+      backface-visibility: hidden;
+    }
+
+    .book-front {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(212, 175, 55, 0.14), transparent 52%),
+        radial-gradient(circle at 20% 85%, rgba(120, 175, 235, 0.14), transparent 58%),
+        linear-gradient(155deg, #101726 0%, #090d16 55%, #05070c 100%);
+      border: 1px solid rgba(219, 231, 245, 0.28);
+      box-shadow:
+        inset 6px 0 18px rgba(0, 0, 0, 0.75),
+        inset -1px 0 0 rgba(212, 175, 55, 0.35),
+        0 30px 70px rgba(0, 0, 0, 0.85);
+      transform: translateZ(20px);
+    }
+
+    .book-spine {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 100%;
+      background: linear-gradient(90deg, #070a12 0%, #151e30 45%, #090d16 100%);
+      border-top: 1px solid rgba(219, 231, 245, 0.18);
+      border-bottom: 1px solid rgba(219, 231, 245, 0.18);
+      border-left: 1px solid rgba(212, 175, 55, 0.3);
+      transform-origin: left center;
+      transform: rotateY(-90deg) translateZ(0px) translateX(-20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-pages {
+      position: absolute;
+      top: 4px;
+      right: -18px;
+      width: 36px;
+      height: calc(100% - 8px);
+      background: repeating-linear-gradient(
+        90deg,
+        #dcd7c9 0px,
+        #dcd7c9 1.5px,
+        #bdb6a4 1.5px,
+        #bdb6a4 3px
+      );
+      transform-origin: center center;
+      transform: rotateY(90deg) translateZ(0px);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.35);
+      border-radius: 1px;
+    }
+
+    .book-back {
+      background: #070a11;
+      border: 1px solid rgba(219, 231, 245, 0.15);
+      transform: translateZ(-20px) rotateY(180deg);
+    }
+
+    /* 3D Orbital Stage Carousel */
+    .orbit-scene {
+      perspective: 1450px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .orbit-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: grab;
+    }
+
+    .orbit-ring.is-dragging {
+      transition: none;
+      cursor: grabbing;
+    }
+
+    .orbit-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 240px;
+      height: 330px;
+      margin-left: -120px;
+      margin-top: -165px;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(219, 231, 245, 0.24);
+      background: #0d1017;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    @media (max-width: 767px) {
+      .orbit-scene {
+        perspective: 1100px;
+      }
+      .orbit-ring {
+        transform: none !important;
+      }
+      .orbit-card {
+        width: 82vw;
+        max-width: 320px;
+        height: 380px;
+        margin-left: 0;
+        margin-top: 0;
+        left: 50%;
+        top: 50%;
+        transform-origin: center center;
+        will-change: transform, opacity;
+      }
+    }
+
+    .orbit-card:hover {
+      border-color: rgba(219, 231, 245, 0.65);
+      box-shadow: 0 30px 68px rgba(0, 0, 0, 0.92), 0 0 34px rgba(219, 231, 245, 0.22);
+    }
+
+    /* Fullscreen 3D Lightbox */
+    .lightbox-backdrop {
+      background: rgba(4, 5, 8, 0.94);
+      backdrop-filter: blur(18px);
+      perspective: 1400px;
+    }
+
+    .lightbox-frame {
+      transform: rotateX(7deg) scale(0.92);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .lightbox-backdrop.is-open .lightbox-frame {
+      transform: rotateX(0deg) scale(1);
+      opacity: 1;
+    }
+
+    /* Full-Screen Ocean-Tide Flooding Overlay (#depth-flood-overlay) */
+    #depth-flood-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    #depth-flood-overlay.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .flood-tide {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 135vh;
+      transform: translateY(105%);
+      will-change: transform;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(219, 231, 245, 0.14), transparent 46%),
+        radial-gradient(circle at 24% 48%, rgba(212, 175, 55, 0.08), transparent 42%),
+        linear-gradient(180deg, rgba(16, 26, 48, 0.96) 0%, #091020 32%, #06070a 100%);
+      box-shadow: 0 -24px 80px rgba(219, 231, 245, 0.22);
+    }
+
+    .flood-wave-crest {
+      position: absolute;
+      top: -118px;
+      left: 0;
+      width: 200%;
+      height: 120px;
+      will-change: transform;
+      animation: floodWaveDrift 3.6s linear infinite;
+    }
+
+    .flood-wave-crest--back {
+      top: -138px;
+      opacity: 0.45;
+      animation-duration: 5.2s;
+      animation-direction: reverse;
+    }
+
+    @keyframes floodWaveDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    #depth-flood-overlay.flood-rise .flood-tide {
+      animation: floodRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #depth-flood-overlay.flood-recede .flood-tide {
+      animation: floodRecede 0.78s cubic-bezier(0.64, 0, 0.78, 0) forwards;
+    }
+
+    @keyframes floodRise {
+      0% { transform: translateY(105%); }
+      100% { transform: translateY(0%); }
+    }
+
+    @keyframes floodRecede {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(112%); }
+    }
+
+    .flood-bubbles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .flood-bubble {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.75), rgba(219, 231, 245, 0.14) 65%, transparent 100%);
+      border: 1px solid rgba(219, 231, 245, 0.32);
+      animation: bubbleRise 1.6s ease-out infinite;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      25% { opacity: 0.8; }
+      100% { transform: translateY(-78vh) scale(1.15); opacity: 0; }
+    }
+
+    .submerged-reveal {
+      animation: unblurSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unblurSettle {
+      0% { opacity: 0.45; filter: blur(8px); transform: translateY(20px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #06070a; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(219, 231, 245, 0.18);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(219, 231, 245, 0.35);
+    }
+  </style>
 </head>
-<body>
+<body class="bg-obsidian text-slate-200 antialiased selection:bg-silverIce/20 selection:text-white">
 
-    <header>
-        <h1>Dasari Manideep Yadav</h1>
-        <div class="tagline">Author | Creator | Multidisciplinary Artist</div>
-    </header>
+  <!-- Interactive Water-Ripple & Constellation Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <div class="cinema-vignette"></div>
+  <div class="cursor-spotlight" id="cursor-spotlight"></div>
 
-    <section>
-        <h2>About Me</h2>
-        <p>Welcome to my digital space. I am Dasari Manideep Yadav—an author, creative writer, musician, and lifelong learner based in Kadapa, Andhra Pradesh. My work bridges the analytical and the artistic, spanning self-published literature, cinematic storytelling, acoustic and instrumental music, and competitive academic pursuits.</p>
+  <!-- Full-Screen Layered Ocean-Tide Flooding Reveal Overlay -->
+  <div id="depth-flood-overlay" aria-hidden="true">
+    <div class="flood-tide">
+      <svg class="flood-wave-crest flood-wave-crest--back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path
+          fill="rgba(219,231,245,0.22)"
+          d="M0,64 C180,108 360,12 540,56 C720,100 900,16 1080,60 C1260,104 1350,40 1440,64 L1440,120 L0,120 Z"
+        />
+      </svg>
+      <svg class="flood-wave-crest" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="waveFoamGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#dbe7f5" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#d4af37" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#dbe7f5" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="#0c1528"
+          d="M0,58 C180,8 360,108 540,58 C720,8 900,108 1080,58 C1260,8 1350,92 1440,58 L1440,120 L0,120 Z"
+        />
+        <path
+          fill="none"
+          stroke="url(#waveFoamGrad)"
+          stroke-width="3"
+          d="M0,58 C180,8 360,108 540,58 C720,8 900,108 1080,58 C1260,8 1350,92 1440,58"
+        />
+      </svg>
+
+      <div class="flood-bubbles">
+        <span class="flood-bubble" style="left:12%; width:10px; height:10px; animation-delay:0.05s;"></span>
+        <span class="flood-bubble" style="left:26%; width:16px; height:16px; animation-delay:0.22s;"></span>
+        <span class="flood-bubble" style="left:41%; width:8px; height:8px; animation-delay:0.12s;"></span>
+        <span class="flood-bubble" style="left:58%; width:14px; height:14px; animation-delay:0.3s;"></span>
+        <span class="flood-bubble" style="left:72%; width:12px; height:12px; animation-delay:0.18s;"></span>
+        <span class="flood-bubble" style="left:86%; width:9px; height:9px; animation-delay:0.08s;"></span>
+      </div>
+
+      <div class="h-full flex items-center justify-center px-6">
+        <p class="font-serif italic text-2xl sm:text-4xl text-silverIce/85 tracking-wide drop-shadow-[0_0_24px_rgba(219,231,245,0.35)]">
+          Diving beneath the surface&hellip;
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Fixed Navigation Bar -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-full border border-silverIce/30 bg-white/[0.04] flex items-center justify-center font-display text-xs text-silverIce group-hover:border-goldAccent transition-colors">
+          D
+        </span>
+        <span class="font-display text-sm sm:text-base tracking-[0.28em] text-white font-semibold">
+          DEEP
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9" aria-label="Primary Navigation">
+        <a href="#about" class="eyebrow text-[0.64rem] text-slate-400 hover:text-white transition-colors">About</a>
+        <a href="#works" class="eyebrow text-[0.64rem] text-slate-400 hover:text-white transition-colors">Works</a>
+        <a href="#instruments" class="eyebrow text-[0.64rem] text-crimsonGlow/90 hover:text-white transition-colors">U R A V A S I</a>
+        <a href="#gallery" class="eyebrow text-[0.64rem] text-slate-400 hover:text-white transition-colors">Gallery</a>
+        <a href="#education" class="eyebrow text-[0.64rem] text-slate-400 hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="eyebrow text-[0.64rem] text-slate-400 hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Toggle Menu"
+        class="md:hidden px-3.5 py-2 rounded-full border border-silverIce/25 text-silverIce eyebrow text-[0.58rem]"
+      >
+        Menu
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-6 py-5">
+      <div class="flex flex-col gap-4 text-center">
+        <a href="#about" class="mobile-link eyebrow text-[0.68rem] text-slate-300 hover:text-white py-1">About</a>
+        <a href="#works" class="mobile-link eyebrow text-[0.68rem] text-slate-300 hover:text-white py-1">Works</a>
+        <a href="#instruments" class="mobile-link eyebrow text-[0.68rem] text-crimsonGlow hover:text-white py-1">U R A V A S I</a>
+        <a href="#gallery" class="mobile-link eyebrow text-[0.68rem] text-slate-300 hover:text-white py-1">Gallery</a>
+        <a href="#education" class="mobile-link eyebrow text-[0.68rem] text-slate-300 hover:text-white py-1">Education</a>
+        <a href="#contact" class="mobile-link eyebrow text-[0.68rem] text-slate-300 hover:text-white py-1">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 w-full">
+
+    <!-- 1. HERO (#hero) -->
+    <section id="hero" class="min-h-screen flex items-center justify-center px-6 pt-28 pb-24 relative">
+      <div class="max-w-5xl mx-auto text-center reveal visible">
+        <p class="eyebrow text-[0.64rem] sm:text-[0.7rem] text-goldAccent/90 tracking-[0.34em] mb-6">
+          Author &middot; Creator &middot; Multidisciplinary Artist
+        </p>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl text-white tracking-[0.08em] leading-[1.08] mb-5">
+          Dasari Manideep Yadav
+        </h1>
+
+        <div class="inline-flex items-center justify-center px-4 py-1 rounded-full border border-silverIce/25 bg-white/[0.04] mb-10">
+          <span class="font-serif italic text-lg sm:text-xl text-silverIce tracking-[0.2em]">DEEP</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            id="explore-depths-btn"
+            href="#about"
+            data-flood-trigger="true"
+            class="px-8 py-3.5 rounded-full bg-silverIce text-obsidian font-semibold eyebrow text-[0.62rem] tracking-[0.22em] hover:bg-white transition-all shadow-[0_0_32px_rgba(219,231,245,0.28)] hover:shadow-[0_0_46px_rgba(219,231,245,0.52)]"
+          >
+            Explore the Depths
+          </a>
+        </div>
+      </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll down"
+        class="group absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2.5 text-silverIce/55 hover:text-silverIce transition-colors"
+      >
+        <span class="eyebrow text-[0.5rem] sm:text-[0.54rem] tracking-[0.34em]">Scroll</span>
+        <span class="relative w-px h-10 bg-silverIce/20 overflow-hidden">
+          <span class="absolute top-0 left-0 w-full h-5 bg-gradient-to-b from-transparent via-silverIce to-silverIce/80 animate-pulse"></span>
+        </span>
+      </a>
     </section>
 
-    <section>
-        <h2>Education</h2>
-        <ul>
-            <li><strong>Bachelor of Commerce in Computer Applications</strong><br>Osmania University (Completed 2026)<br><em>Focus: Blending commerce foundation with technical and computer application skills.</em></li>
-            <li><strong>Intermediate Education (Telangana State Board)</strong><br>Wesley Boys Junior College (Completed 2023)</li>
-            <li><strong>10th Class Education (CISCE Board)</strong><br>Flaiz Memorial Higher Secondary School of S.D.A., Narsapur</li>
-        </ul>
+    <!-- 2. 01 / ABOUT ME (#about) -->
+    <section id="about" class="py-24 sm:py-32 px-6 border-t border-white/[0.06]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto reveal">
+          <p class="eyebrow text-[0.64rem] text-goldAccent/85 mb-4">01 &nbsp;&mdash;&nbsp; Who I Am</p>
+          <h2 class="font-display text-3xl sm:text-5xl text-white tracking-wide mb-8">About Me</h2>
+          <p class="text-slate-300/95 font-light text-base sm:text-lg leading-[1.85]">
+            Welcome to my digital space. I am Dasari Manideep Yadav&mdash;an author, creative writer, musician, and lifelong learner. My work bridges the analytical and the artistic, spanning self-published literature, cinematic storytelling, and acoustic and instrumental music.
+          </p>
+        </div>
+
+        <!-- Single Clean Origin & Languages Pill (DO NOT repeat elsewhere) -->
+        <div class="mt-14 flex justify-center reveal">
+          <div class="glass-pill rounded-full px-7 sm:px-10 py-4 text-center">
+            <p class="text-xs sm:text-sm text-silverIce tracking-[0.14em] leading-relaxed">
+              Kadapa, Andhra Pradesh &nbsp;&bull;&nbsp; English &amp; Telugu &nbsp;<span class="font-telugu text-goldAccent/95">(&#x0C15;&#x0C21;&#x0C2A; &bull; &#x0C24;&#x0C46;&#x0C32;&#x0C41;&#x0C17;&#x0C41;)</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Creative Works & Publications</h2>
-        <ul>
-            <li><strong>The Fish and the Water: The Depths of Love by Deep</strong><br>Published October 2026 via Pothi.com and Amazon KDP<br><em>A non-fiction allegorical book exploring the profound depths of human emotion, connection, and love through poetic prose.</em></li>
-            <li><strong>Poetry & Literary Prose</strong><br>Writing original poetry, creative prose, and allegorical verse in both English and Telugu, drawing inspiration from classical romance and philosophical literature.</li>
-            <li><strong>Cinematic Storytelling & Video Production</strong><br>Developing short cinematic video concepts, visual storytelling projects, and video editing sets synchronized with Telugu musical elements.</li>
-        </ul>
+    <!-- 3. 02 / MY WORKS (#works) -->
+    <section id="works" class="py-24 sm:py-32 px-6 border-t border-white/[0.06]">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="eyebrow text-[0.64rem] text-goldAccent/85 mb-4">02 &nbsp;&mdash;&nbsp; My Works</p>
+          <h2 class="font-display text-3xl sm:text-5xl text-white tracking-wide">
+            Published &amp; Creative Works
+          </h2>
+        </div>
+
+        <!-- Book 1 (Published): The Fish and the Water -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+          <div class="lg:col-span-5 flex justify-center book-stage reveal">
+            <div id="book-3d" class="book-3d" aria-label="Interactive 3D hardcover book cover">
+              <div class="book-spine">
+                <span class="font-display text-[0.58rem] tracking-[0.28em] text-goldAccent/90 uppercase whitespace-nowrap -rotate-90">
+                  The Fish and the Water &bull; Deep
+                </span>
+              </div>
+              <div class="book-pages"></div>
+              <div class="book-face book-back"></div>
+              <div class="book-face book-front p-7 sm:p-8 flex flex-col justify-between text-center">
+                <div class="pointer-events-none absolute inset-3.5 border border-goldAccent/30 rounded-sm"></div>
+                <div class="relative z-10 pt-2">
+                  <p class="eyebrow text-[0.5rem] sm:text-[0.54rem] text-goldAccent/90 tracking-[0.28em]">
+                    Published October 2026
+                  </p>
+                  <div class="w-12 h-px bg-goldAccent/45 mx-auto mt-3"></div>
+                </div>
+                <div class="relative z-10 my-auto py-3">
+                  <h3 class="font-display text-2xl sm:text-[1.72rem] leading-[1.18] text-white tracking-wide">
+                    The Fish<br />and the<br />Water
+                  </h3>
+                  <p class="font-serif italic text-base sm:text-lg text-goldAccent/95 mt-3">
+                    The Depths of Love
+                  </p>
+                  <p class="eyebrow text-[0.58rem] text-silverIce/85 tracking-[0.3em] mt-4">
+                    by Deep
+                  </p>
+                  <p class="font-serif italic text-[0.72rem] text-slate-300/85 leading-relaxed mt-4 px-2">
+                    A non-fiction allegorical exploration of human emotion, connection, and love.
+                  </p>
+                </div>
+                <div class="relative z-10 pb-1">
+                  <div class="w-16 h-px bg-silverIce/25 mx-auto mb-3"></div>
+                  <p class="eyebrow text-[0.46rem] sm:text-[0.5rem] text-slate-400 tracking-[0.2em]">
+                    Pothi.com &bull; Amazon KDP
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-7 reveal">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-goldAccent/35 bg-goldAccent/[0.06]">
+              <span class="w-1.5 h-1.5 rounded-full bg-goldAccent shadow-[0_0_8px_#d4af37]"></span>
+              <span class="eyebrow text-[0.58rem] text-goldAccent/95 tracking-[0.24em]">Published October 2026</span>
+            </div>
+
+            <h3 class="font-display text-3xl sm:text-5xl text-white tracking-wide leading-tight">
+              The Fish and the Water
+            </h3>
+
+            <p class="font-serif italic text-xl sm:text-2xl text-silverIce/90">
+              The Depths of Love &mdash; by Deep
+            </p>
+
+            <p class="text-slate-300 font-light text-base sm:text-lg leading-relaxed">
+              A non-fiction allegorical book exploring the profound depths of human emotion, connection, and love through poetic prose. Available worldwide via Pothi.com and Amazon KDP.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="https://store.pothi.com/book/dasari-mandieep-yadav-the-fish-and-the-water/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-7 py-3.5 rounded-full bg-goldAccent text-obsidian font-semibold eyebrow text-[0.62rem] tracking-[0.22em] hover:bg-[#e8c655] transition-all shadow-[0_0_28px_rgba(212,175,55,0.28)]"
+              >
+                Buy on Pothi.com &rarr;
+              </a>
+              <a
+                href="https://www.amazon.in/s?k=The+Fish+and+the+Water+Dasari+Manideep+Yadav"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass-pill px-7 py-3.5 rounded-full eyebrow text-[0.62rem] tracking-[0.22em] text-silverIce hover:text-white"
+              >
+                Amazon KDP &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book 2 (In Progress): The Colours of Her Beauty and the Cosmos of My Depths -->
+        <div id="book-in-progress" class="mt-24 sm:mt-32 pt-20 border-t border-white/[0.08]">
+          <div class="text-center mb-16 reveal">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-crimsonGlow/40 bg-crimsonGlow/[0.08] mb-5">
+              <span class="w-1.5 h-1.5 rounded-full bg-crimsonGlow shadow-[0_0_8px_#c81d37] animate-pulse"></span>
+              <span class="eyebrow text-[0.58rem] text-silverIce tracking-[0.24em]">
+                Work in Progress
+              </span>
+            </div>
+            <h3 class="font-display text-2xl sm:text-4xl lg:text-5xl text-white tracking-wide leading-tight max-w-4xl mx-auto">
+              The Colours of Her Beauty <span class="font-serif italic text-silverIce font-normal">and the</span> Cosmos of My Depths
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
+            <div class="lg:col-span-7 order-2 lg:order-1 space-y-7 reveal">
+              <p class="font-serif italic text-xl sm:text-2xl text-goldAccent/95 leading-snug">
+                &ldquo;The journals of her beauty that coloured my cosmos&rdquo; &mdash; <span class="text-silverIce">by Deep</span>
+              </p>
+
+              <p class="text-slate-300 font-light text-base sm:text-lg leading-relaxed">
+                An upcoming poetry and journal book contrasting her bright, uncalculating presence against my introspective inner cosmos, depths, chasm, and realms.
+              </p>
+
+              <div class="pt-2">
+                <p class="eyebrow text-[0.58rem] text-silverIce/70 mb-4 tracking-[0.26em]">
+                  Five Sensory Chapters
+                </p>
+                <div id="chapter-list" class="space-y-2.5">
+                  <button type="button" data-chapter="0" class="chapter-btn w-full text-left atelier-card rounded-xl px-5 py-4 flex items-center justify-between border-goldAccent/50 bg-white/[0.04]">
+                    <div class="flex items-center gap-4">
+                      <span class="font-display text-xs text-goldAccent tracking-[0.2em]">01</span>
+                      <span class="font-serif text-lg sm:text-xl text-white">Her Eyes</span>
+                    </div>
+                    <span class="eyebrow text-[0.5rem] text-goldAccent/90 tracking-[0.2em]">Chapter I</span>
+                  </button>
+                  <button type="button" data-chapter="1" class="chapter-btn w-full text-left atelier-card rounded-xl px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                      <span class="font-display text-xs text-slate-400 tracking-[0.2em]">02</span>
+                      <span class="font-serif text-lg sm:text-xl text-slate-200">Her Face</span>
+                    </div>
+                    <span class="eyebrow text-[0.5rem] text-slate-400 tracking-[0.2em]">Chapter II</span>
+                  </button>
+                  <button type="button" data-chapter="2" class="chapter-btn w-full text-left atelier-card rounded-xl px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                      <span class="font-display text-xs text-slate-400 tracking-[0.2em]">03</span>
+                      <span class="font-serif text-lg sm:text-xl text-slate-200">Her Voice</span>
+                    </div>
+                    <span class="eyebrow text-[0.5rem] text-slate-400 tracking-[0.2em]">Chapter III</span>
+                  </button>
+                  <button type="button" data-chapter="3" class="chapter-btn w-full text-left atelier-card rounded-xl px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                      <span class="font-display text-xs text-slate-400 tracking-[0.2em]">04</span>
+                      <span class="font-serif text-lg sm:text-xl text-slate-200">Her Touch</span>
+                    </div>
+                    <span class="eyebrow text-[0.5rem] text-slate-400 tracking-[0.2em]">Chapter IV</span>
+                  </button>
+                  <button type="button" data-chapter="4" class="chapter-btn w-full text-left atelier-card rounded-xl px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                      <span class="font-display text-xs text-slate-400 tracking-[0.2em]">05</span>
+                      <span class="font-serif text-lg sm:text-xl text-slate-200">Her Love</span>
+                    </div>
+                    <span class="eyebrow text-[0.5rem] text-slate-400 tracking-[0.2em]">Chapter V</span>
+                  </button>
+                </div>
+
+                <div class="mt-4 rounded-xl border border-silverIce/15 bg-surface/65 px-5 py-4">
+                  <p id="chapter-note" class="font-serif italic text-sm sm:text-base text-silverIce/90 leading-relaxed">
+                    Chapter I &mdash; Her Eyes: Where light first enters the quiet chasm of my thoughts.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center book-stage reveal">
+              <div id="book-3d-wip" class="book-3d" aria-label="Interactive 3D cover for The Colours of Her Beauty and the Cosmos of My Depths">
+                <div class="book-spine">
+                  <span class="font-display text-[0.52rem] tracking-[0.24em] text-goldAccent/90 uppercase whitespace-nowrap -rotate-90">
+                    Colours of Her Beauty &bull; Deep
+                  </span>
+                </div>
+                <div class="book-pages"></div>
+                <div class="book-face book-back"></div>
+                <div
+                  class="book-face book-front p-7 sm:p-8 flex flex-col justify-between text-center"
+                  style="
+                    background:
+                      radial-gradient(circle at 22% 18%, rgba(200, 29, 55, 0.24), transparent 52%),
+                      radial-gradient(circle at 80% 78%, rgba(212, 175, 55, 0.16), transparent 54%),
+                      radial-gradient(circle at 50% 50%, rgba(219, 231, 245, 0.08), transparent 65%),
+                      linear-gradient(155deg, #12121d 0%, #090a12 58%, #05060a 100%);
+                  "
+                >
+                  <div class="pointer-events-none absolute inset-3.5 border border-goldAccent/30 rounded-sm"></div>
+                  <div class="relative z-10 pt-2">
+                    <p class="eyebrow text-[0.5rem] sm:text-[0.54rem] text-crimsonGlow/90 tracking-[0.26em]">
+                      Work in Progress
+                    </p>
+                    <div class="w-12 h-px bg-goldAccent/45 mx-auto mt-3"></div>
+                  </div>
+                  <div class="relative z-10 my-auto py-3">
+                    <h4 class="font-display text-xl sm:text-[1.48rem] leading-[1.2] text-white tracking-wide">
+                      The Colours of<br />Her Beauty
+                    </h4>
+                    <p class="font-serif italic text-sm sm:text-base text-silverIce/80 my-2">and the</p>
+                    <h4 class="font-display text-xl sm:text-[1.48rem] leading-[1.2] text-goldAccent tracking-wide">
+                      Cosmos of<br />My Depths
+                    </h4>
+                    <p class="font-serif italic text-[0.72rem] sm:text-xs text-slate-300/90 leading-relaxed mt-4 px-1">
+                      The journals of her beauty that coloured my cosmos
+                    </p>
+                    <p class="eyebrow text-[0.58rem] text-silverIce/85 tracking-[0.3em] mt-4">
+                      by Deep
+                    </p>
+                  </div>
+                  <div class="relative z-10 pb-1">
+                    <div class="w-16 h-px bg-silverIce/25 mx-auto mb-3"></div>
+                    <p class="eyebrow text-[0.46rem] sm:text-[0.5rem] text-slate-400 tracking-[0.2em]">
+                      Upcoming Release
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Single Card: Cinematic Storytelling & Video Production -->
+        <div class="mt-20 max-w-2xl mx-auto reveal">
+          <article class="atelier-card rounded-2xl p-8 sm:p-10 text-center">
+            <p class="eyebrow text-[0.58rem] text-silverIce/75 mb-3">Visual &amp; Audio Craft</p>
+            <h3 class="font-display text-2xl sm:text-3xl text-white mb-4">Cinematic Storytelling &amp; Video Production</h3>
+            <p class="text-slate-300/90 font-light text-sm sm:text-base leading-relaxed">
+              Developing short cinematic video concepts, visual storytelling projects, and video editing sets synchronized with Telugu musical elements.
+            </p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Hobbies & Artistic Pursuits</h2>
-        <ul>
-            <li><strong>Musical Instrumentation:</strong> Playing a diverse array of acoustic and melodic instruments, including Acoustic Guitar & Electric Guitar (featuring my red electric guitar, <em>U R A V A S I</em>), Violin, Flute, and Mouth Organ.</li>
-            <li><strong>Athletic Training:</strong> Training rigorously for middle-distance track running events (1600-meter and 800-meter), focusing on midfoot and forefoot running mechanics.</li>
-            <li><strong>Strategic Play:</strong> Studying and playing chess, with a focus on opening structures, tactical combinations, and endgame techniques.</li>
-        </ul>
+    <!-- 4. 03 / WHAT I HAVE (#instruments) — SINGLE U R A V A S I 3D SHOWCASE -->
+    <section id="instruments" class="py-24 sm:py-32 px-6 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="eyebrow text-[0.64rem] text-crimsonGlow/90 mb-4">03 &nbsp;&mdash;&nbsp; What I Have</p>
+            <h2 class="font-display text-3xl sm:text-5xl text-white tracking-[0.14em]">
+              U R A V A S I
+            </h2>
+            <p class="text-slate-300/90 font-light text-sm sm:text-base mt-3 max-w-xl">
+              My crimson-red Superstrat double-cutaway electric guitar rendered in interactive 3D. Drag to orbit or scroll to zoom.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="guitar-auto-btn" type="button" class="glass-pill px-5 py-2.5 rounded-full eyebrow text-[0.58rem] text-silverIce hover:text-white border-crimsonGlow/40">
+              Pause Auto-Rotate
+            </button>
+            <button id="guitar-reset-btn" type="button" class="glass-pill px-5 py-2.5 rounded-full eyebrow text-[0.58rem] text-goldAccent hover:text-white border-goldAccent/35">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <div class="atelier-card crimson-card rounded-3xl overflow-hidden relative reveal">
+          <div
+            id="uravasi-3d-container"
+            class="w-full relative cursor-grab active:cursor-grabbing flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_45%_48%,rgba(200,29,55,0.22),rgba(13,16,23,0.92)_48%,rgba(6,7,10,0.98)_80%)]"
+            style="height: 460px; width: 100%;"
+          >
+            <!-- High-detail inline SVG fallback shown if WebGL / Three.js CDN is unavailable -->
+            <div id="uravasi-svg-fallback" class="absolute inset-0 flex items-center justify-center p-6 pointer-events-none">
+              <svg viewBox="0 0 920 340" class="w-full max-w-3xl h-auto drop-shadow-[0_24px_50px_rgba(200,29,55,0.35)]">
+                <defs>
+                  <linearGradient id="crimsonBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#e52a49" />
+                    <stop offset="50%" stop-color="#c81d37" />
+                    <stop offset="100%" stop-color="#7d0f21" />
+                  </linearGradient>
+                  <linearGradient id="neckWood" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3a241d" />
+                    <stop offset="100%" stop-color="#1e120e" />
+                  </linearGradient>
+                </defs>
+                <!-- Body -->
+                <path
+                  fill="url(#crimsonBody)"
+                  stroke="#dbe7f5"
+                  stroke-opacity="0.35"
+                  stroke-width="2"
+                  d="M70,170 C65,85 155,48 228,88 C275,112 315,52 365,78 C390,92 380,132 365,148 L365,192 C382,210 392,250 362,265 C312,290 272,226 226,252 C152,292 65,254 70,170 Z"
+                />
+                <!-- Neck -->
+                <rect x="362" y="150" width="380" height="40" rx="2" fill="url(#neckWood)" stroke="#dbe7f5" stroke-opacity="0.2" />
+                <!-- Nut -->
+                <rect x="740" y="149" width="6" height="42" fill="#edf2f8" />
+                <!-- Headstock -->
+                <path d="M746,150 L852,126 L892,150 L820,192 L746,190 Z" fill="#12141a" stroke="#dbe7f5" stroke-opacity="0.25" />
+                <!-- Tuning pegs -->
+                <circle cx="770" cy="142" r="5" fill="#e6eef8" />
+                <circle cx="790" cy="138" r="5" fill="#e6eef8" />
+                <circle cx="810" cy="134" r="5" fill="#e6eef8" />
+                <circle cx="830" cy="130" r="5" fill="#e6eef8" />
+                <circle cx="850" cy="126" r="5" fill="#e6eef8" />
+                <circle cx="870" cy="124" r="5" fill="#e6eef8" />
+                <!-- H-S-H Pickups -->
+                <rect x="200" y="128" width="34" height="84" rx="4" fill="#111318" stroke="#dbe7f5" stroke-opacity="0.25" />
+                <rect x="256" y="130" width="20" height="80" rx="3" fill="#111318" stroke="#dbe7f5" stroke-opacity="0.25" />
+                <rect x="298" y="128" width="34" height="84" rx="4" fill="#111318" stroke="#dbe7f5" stroke-opacity="0.25" />
+                <!-- Bridge -->
+                <rect x="132" y="124" width="44" height="92" rx="4" fill="#111318" stroke="#e6eef8" stroke-opacity="0.4" />
+                <!-- Knobs & Switch -->
+                <circle cx="195" cy="238" r="12" fill="#111318" stroke="#d4af37" stroke-width="2" />
+                <circle cx="145" cy="252" r="11" fill="#111318" stroke="#dbe7f5" stroke-opacity="0.5" />
+                <line x1="232" y1="235" x2="264" y2="235" stroke="#111318" stroke-width="6" stroke-linecap="round" />
+                <!-- Strings -->
+                <g stroke="#e6eef8" stroke-opacity="0.78">
+                  <line x1="145" y1="154" x2="770" y2="142" stroke-width="1.3" />
+                  <line x1="145" y1="160" x2="790" y2="138" stroke-width="1.2" />
+                  <line x1="145" y1="166" x2="810" y2="134" stroke-width="1.1" />
+                  <line x1="145" y1="173" x2="830" y2="130" stroke-width="0.95" />
+                  <line x1="145" y1="179" x2="850" y2="126" stroke-width="0.85" />
+                  <line x1="145" y1="186" x2="870" y2="124" stroke-width="0.75" />
+                </g>
+              </svg>
+            </div>
+
+            <div id="uravasi-webgl-mount" class="absolute inset-0 w-full h-full"></div>
+
+            <div class="pointer-events-none absolute top-4 left-5 z-10 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/55 border border-white/10 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-crimsonGlow shadow-[0_0_10px_#c81d37]"></span>
+              <span class="eyebrow text-[0.52rem] text-slate-200 tracking-[0.22em]">3D Model &bull; H-S-H Superstrat</span>
+            </div>
+            <div class="pointer-events-none absolute bottom-4 right-5 z-10 px-3.5 py-1.5 rounded-full bg-black/55 border border-white/10 backdrop-blur-md">
+              <span class="eyebrow text-[0.5rem] text-silverIce/80 tracking-[0.18em]">Drag to Orbit &bull; Scroll to Zoom</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Melodic Instrumentation Row -->
+        <div class="mt-14 reveal">
+          <div class="atelier-card rounded-2xl p-8 sm:p-10">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="rounded-xl border border-white/10 bg-surface/65 p-5 text-center">
+                <p class="font-serif text-lg text-white">Acoustic Guitar</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-surface/65 p-5 text-center">
+                <p class="font-serif text-lg text-white">Violin</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-surface/65 p-5 text-center">
+                <p class="font-serif text-lg text-white">Flute</p>
+              </div>
+              <div class="rounded-xl border border-white/10 bg-surface/65 p-5 text-center">
+                <p class="font-serif text-lg text-white">Mouth Organ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
-        <h2>Get in Touch</h2>
-        <ul>
-            <li><strong>Email:</strong> <a href="mailto:manideepyadav58@gmail.com">manideepyadav58@gmail.com</a></li>
-            <li><strong>Professional Networks:</strong> <a href="https://www.instagram.com/manideep__yadav_?psln=MTRvanNxODJzMDdqOQ==" target="_blank">Instagram Profile</a></li>
-            <li><strong>Published Book:</strong> <em>The Fish and the Water</em>, available on Amazon and Pothi.com</li>
-        </ul>
+    <!-- 5. 04 / GALLERY (#gallery) — PURE TEXT-FREE BORDERLESS FRAMES -->
+    <section id="gallery" class="py-24 sm:py-32 px-4 sm:px-6 border-t border-white/[0.06]">
+      <div class="max-w-7xl mx-auto">
+        <div id="orbit-stage-container" class="reveal">
+          <div class="orbit-scene relative h-[410px] sm:h-[430px] flex items-center justify-center overflow-hidden">
+            <div id="orbit-ring" class="orbit-ring"></div>
+          </div>
+          <div class="mt-8 flex items-center justify-center gap-3">
+            <button id="orbit-prev" type="button" aria-label="Previous" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white">
+              &larr;
+            </button>
+            <button id="orbit-toggle-auto" type="button" aria-label="Pause" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-goldAccent hover:text-white border-goldAccent/30">
+              <svg id="orbit-icon-pause" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+                <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+              </svg>
+              <svg id="orbit-icon-play" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5L8 5.5z"></path>
+              </svg>
+            </button>
+            <button id="orbit-next" type="button" aria-label="Next" class="glass-pill w-11 h-11 rounded-full flex items-center justify-center text-slate-200 hover:text-white">
+              &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
+    <!-- 6. 05 / EDUCATION (#education) -->
+    <section id="education" class="py-24 sm:py-32 px-6 border-t border-white/[0.06]">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="eyebrow text-[0.64rem] text-goldAccent/85 mb-4">05 &nbsp;&mdash;&nbsp; Academic Foundation</p>
+          <h2 class="font-display text-3xl sm:text-5xl text-white tracking-wide">Education</h2>
+        </div>
+
+        <div class="relative border-l border-silverIce/20 pl-8 sm:pl-10 space-y-10 reveal">
+          <div class="relative atelier-card rounded-2xl p-6 sm:p-8">
+            <span class="absolute -left-[41px] sm:-left-[49px] top-8 w-4 h-4 rounded-full bg-obsidian border-2 border-goldAccent"></span>
+            <p class="eyebrow text-[0.58rem] text-goldAccent/90 mb-2">Completed 2026</p>
+            <h3 class="font-display text-xl sm:text-2xl text-white mb-2">Bachelor of Commerce in Computer Applications</h3>
+            <p class="text-sm sm:text-base text-slate-300 font-light">Osmania University</p>
+          </div>
+
+          <div class="relative atelier-card rounded-2xl p-6 sm:p-8">
+            <span class="absolute -left-[41px] sm:-left-[49px] top-8 w-4 h-4 rounded-full bg-obsidian border-2 border-silverIce/60"></span>
+            <p class="eyebrow text-[0.58rem] text-silverIce/75 mb-2">Completed 2023</p>
+            <h3 class="font-display text-xl sm:text-2xl text-white mb-2">Intermediate Education (Telangana State Board)</h3>
+            <p class="text-sm sm:text-base text-slate-300 font-light">Wesley Boys Junior College</p>
+          </div>
+
+          <div class="relative atelier-card rounded-2xl p-6 sm:p-8">
+            <span class="absolute -left-[41px] sm:-left-[49px] top-8 w-4 h-4 rounded-full bg-obsidian border-2 border-silverIce/40"></span>
+            <p class="eyebrow text-[0.58rem] text-slate-400 mb-2">CISCE Board</p>
+            <h3 class="font-display text-xl sm:text-2xl text-white mb-2">10th Class Education</h3>
+            <p class="text-sm sm:text-base text-slate-300 font-light">Flaiz Memorial Higher Secondary School of S.D.A., Narsapur</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 06 / GET IN TOUCH (#contact) -->
+    <section id="contact" class="py-24 sm:py-32 px-6 border-t border-white/[0.06]">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <p class="eyebrow text-[0.64rem] text-goldAccent/85 mb-4">06 &nbsp;&mdash;&nbsp; Get In Touch</p>
+        <h2 class="font-display text-3xl sm:text-5xl text-white tracking-wide mb-6">
+          Let&rsquo;s Connect
+        </h2>
+        <p class="text-slate-300/90 font-light text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-10">
+          For collaborations, cinematic storytelling, music, or simply a thoughtful conversation.
+        </p>
+
+        <div class="atelier-card inline-flex flex-col sm:flex-row items-center gap-4 rounded-2xl px-6 sm:px-8 py-5 mb-10">
+          <a href="mailto:manideepyadav58@gmail.com" class="font-serif text-lg sm:text-xl text-white hover:text-goldAccent transition-colors break-all">
+            manideepyadav58@gmail.com
+          </a>
+          <button id="copy-email-btn" type="button" class="px-5 py-2 rounded-full bg-silverIce text-obsidian eyebrow text-[0.58rem] font-semibold tracking-[0.2em] hover:bg-white transition-all whitespace-nowrap">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-6 py-3 eyebrow text-[0.6rem] text-slate-100 hover:text-white">
+            Instagram Profile &rarr;
+          </a>
+          <a href="https://store.pothi.com/book/dasari-mandieep-yadav-the-fish-and-the-water/" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-6 py-3 eyebrow text-[0.6rem] text-goldAccent hover:text-[#f0d060]">
+            Pothi.com Book &rarr;
+          </a>
+          <a href="https://www.amazon.in/s?k=The+Fish+and+the+Water+Dasari+Manideep+Yadav" target="_blank" rel="noopener noreferrer" class="glass-pill rounded-full px-6 py-3 eyebrow text-[0.6rem] text-silverIce hover:text-white">
+            Amazon KDP &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/[0.07] py-10 px-6 text-center">
+    <p class="eyebrow text-[0.58rem] sm:text-[0.62rem] text-slate-400 tracking-[0.24em]">
+      &copy; Dasari Manideep Yadav (Deep)
+    </p>
+  </footer>
+
+  <!-- Text-Free Fullscreen 3D Lightbox -->
+  <div
+    id="lightbox"
+    class="lightbox-backdrop fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-8"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button id="lb-close" type="button" aria-label="Close" class="absolute top-5 right-5 sm:top-8 sm:right-8 z-20 w-11 h-11 rounded-full border border-silverIce/30 bg-black/60 hover:bg-silverIce hover:text-obsidian text-white flex items-center justify-center text-xl leading-none transition-all">
+      &times;
+    </button>
+    <button id="lb-prev" type="button" aria-label="Previous" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-silverIce/30 bg-black/60 hover:bg-silverIce hover:text-obsidian text-white flex items-center justify-center transition-all">
+      &larr;
+    </button>
+    <button id="lb-next" type="button" aria-label="Next" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-silverIce/30 bg-black/60 hover:bg-silverIce hover:text-obsidian text-white flex items-center justify-center transition-all">
+      &rarr;
+    </button>
+
+    <div class="lightbox-frame max-w-4xl w-full flex items-center justify-center">
+      <div class="relative rounded-2xl overflow-hidden border border-silverIce/25 bg-surface shadow-[0_32px_90px_rgba(0,0,0,0.95)] max-h-[78vh] flex items-center justify-center min-w-[260px] min-h-[260px]">
+        <img id="lb-img" src="" alt="" class="max-h-[78vh] max-w-full w-auto object-contain block" />
+        <div id="lb-fallback" class="hidden w-[280px] h-[360px] bg-gradient-to-br from-[#121826]/80 via-[#0b0f18]/85 to-[#06070a]/90 border border-silverIce/15"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[120] px-6 py-3 rounded-full border border-goldAccent/40 bg-surface/95 text-white eyebrow text-[0.6rem] tracking-[0.2em] shadow-2xl opacity-0 pointer-events-none translate-y-4 transition-all duration-300"
+  >
+    Email copied to clipboard
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------------------
+         1. Toast Helper
+      ----------------------------------------- */
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+        toast.classList.add("opacity-100", "translate-y-0");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+          toast.classList.remove("opacity-100", "translate-y-0");
+        }, 2200);
+      }
+
+      /* -----------------------------------------
+         2. Live Water-Ripple & Constellation Canvas
+      ----------------------------------------- */
+      const bgCanvas = document.getElementById("bg-canvas");
+      const ctx = bgCanvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const ripples = [];
+
+      function resizeCanvas() {
+        width = bgCanvas.width = window.innerWidth;
+        height = bgCanvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles.length = 0;
+        const count = Math.min(68, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.4 + 0.4,
+            vx: (Math.random() - 0.5) * 0.18,
+            vy: (Math.random() - 0.5) * 0.18,
+            alpha: Math.random() * 0.45 + 0.12
+          });
+        }
+      }
+
+      function addRipple(x, y) {
+        ripples.push({ x, y, r: 0, maxR: 130 + Math.random() * 70, alpha: 0.22 });
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      const spotlight = document.getElementById("cursor-spotlight");
+      let lastRipple = 0;
+      document.addEventListener("mousemove", (e) => {
+        if (spotlight) {
+          spotlight.style.setProperty("--mx", e.clientX + "px");
+          spotlight.style.setProperty("--my", e.clientY + "px");
+        }
+        const now = Date.now();
+        if (now - lastRipple > 240) {
+          addRipple(e.clientX, e.clientY);
+          lastRipple = now;
+        }
+      });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(219, 231, 245, ${p.alpha})`;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(219, 231, 245, ${(1 - dist / 115) * 0.06})`;
+              ctx.lineWidth = 0.6;
+              ctx.stroke();
+            }
+          }
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 1.4;
+          rp.alpha *= 0.972;
+          if (rp.r >= rp.maxR || rp.alpha < 0.01) {
+            ripples.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(219, 231, 245, ${rp.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* -----------------------------------------
+         3. Mobile Navigation Menu
+      ----------------------------------------- */
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn?.addEventListener("click", () => mobileMenu?.classList.toggle("hidden"));
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu?.classList.add("hidden"));
+      });
+
+      /* -----------------------------------------
+         4. Scroll Reveal
+      ----------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      /* -----------------------------------------
+         5. Flooding Ocean-Tide Reveal Animation
+      ----------------------------------------- */
+      const floodOverlay = document.getElementById("depth-flood-overlay");
+      let isFlooding = false;
+
+      function triggerDepthFlood(targetSelector) {
+        if (!floodOverlay || isFlooding) return;
+        isFlooding = true;
+        floodOverlay.classList.remove("flood-recede");
+        floodOverlay.classList.add("is-active");
+        void floodOverlay.offsetWidth;
+        floodOverlay.classList.add("flood-rise");
+
+        setTimeout(() => {
+          const target = document.querySelector(targetSelector || "#about");
+          if (target) {
+            target.scrollIntoView({ behavior: "auto", block: "start" });
+            target.classList.remove("submerged-reveal");
+            void target.offsetWidth;
+            target.classList.add("submerged-reveal");
+          }
+          floodOverlay.classList.remove("flood-rise");
+          floodOverlay.classList.add("flood-recede");
+        }, 650);
+
+        setTimeout(() => {
+          floodOverlay.classList.remove("is-active", "flood-recede");
+          isFlooding = false;
+        }, 1460);
+      }
+
+      document.querySelectorAll('[data-flood-trigger="true"]').forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          triggerDepthFlood(el.getAttribute("href") || "#about");
+        });
+      });
+
+      /* -----------------------------------------
+         6. Interactive 3D Book Tilt & Chapter Selector
+      ----------------------------------------- */
+      ["book-3d", "book-3d-wip"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("mousemove", (e) => {
+          const rect = el.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          el.style.transform = `rotateY(${-12 + px * 32}deg) rotateX(${-py * 18}deg) scale3d(1.03, 1.03, 1.03)`;
+        });
+        el.addEventListener("mouseleave", () => {
+          el.style.transform = "rotateY(-18deg) rotateX(6deg)";
+        });
+      });
+
+      const CHAPTER_NOTES = [
+        "Chapter I — Her Eyes: Where light first enters the quiet chasm of my thoughts.",
+        "Chapter II — Her Face: Uncalculating radiance sketched against the dark canvas of my mind.",
+        "Chapter III — Her Voice: A soft frequency that stills every overthinking realm within.",
+        "Chapter IV — Her Touch: Grounding warmth bridging the distance between two worlds.",
+        "Chapter V — Her Love: The prism that turns my inner depths into colour and cosmos."
+      ];
+      const chapterBtns = document.querySelectorAll(".chapter-btn");
+      const chapterNoteEl = document.getElementById("chapter-note");
+
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-chapter") || 0);
+          chapterBtns.forEach((b, i) => {
+            const active = i === idx;
+            b.classList.toggle("border-goldAccent/50", active);
+            b.classList.toggle("bg-white/[0.04]", active);
+            const numSpan = b.querySelector("span:first-child");
+            const titleSpan = b.querySelector("div span:nth-child(2)");
+            const rightSpan = b.querySelector(":scope > span");
+            if (numSpan) {
+              numSpan.classList.toggle("text-goldAccent", active);
+              numSpan.classList.toggle("text-slate-400", !active);
+            }
+            if (titleSpan) {
+              titleSpan.classList.toggle("text-white", active);
+              titleSpan.classList.toggle("text-slate-200", !active);
+            }
+            if (rightSpan) {
+              rightSpan.classList.toggle("text-goldAccent/90", active);
+              rightSpan.classList.toggle("text-slate-400", !active);
+            }
+          });
+          if (chapterNoteEl && CHAPTER_NOTES[idx]) {
+            chapterNoteEl.textContent = CHAPTER_NOTES[idx];
+          }
+        });
+      });
+
+      /* -----------------------------------------
+         7. True 3D Three.js r128 U R A V A S I Guitar
+      ----------------------------------------- */
+      function initUravasiGuitar() {
+        const container = document.getElementById("uravasi-3d-container");
+        const mount = document.getElementById("uravasi-webgl-mount");
+        const svgFallback = document.getElementById("uravasi-svg-fallback");
+        const autoBtn = document.getElementById("guitar-auto-btn");
+        const resetBtn = document.getElementById("guitar-reset-btn");
+        if (!container || !mount || typeof THREE === "undefined") return;
+
+        let scene, camera, renderer, guitarGroup;
+        try {
+          scene = new THREE.Scene();
+          const w = container.clientWidth || 800;
+          const h = container.clientHeight || 460;
+          camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+          camera.position.set(0, 0.2, 11.4);
+
+          renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.28;
+          mount.innerHTML = "";
+          mount.appendChild(renderer.domElement);
+          if (svgFallback) svgFallback.style.display = "none";
+        } catch (err) {
+          return;
+        }
+
+        scene.add(new THREE.AmbientLight(0xdbe7f5, 0.95));
+
+        const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+        keyLight.position.set(5, 6, 8);
+        scene.add(keyLight);
+
+        const crimsonRim = new THREE.DirectionalLight(0xff294d, 2.3);
+        crimsonRim.position.set(-7, 2, -4);
+        scene.add(crimsonRim);
+
+        const iceRim = new THREE.DirectionalLight(0xdbe7f5, 1.5);
+        iceRim.position.set(6, -3, -5);
+        scene.add(iceRim);
+
+        const frontFill = new THREE.PointLight(0xffd6de, 1.2, 24);
+        frontFill.position.set(0, 0, 7);
+        scene.add(frontFill);
+
+        guitarGroup = new THREE.Group();
+        scene.add(guitarGroup);
+
+        const bodyMat = new THREE.MeshPhysicalMaterial({
+          color: 0xc81d37,
+          metalness: 0.28,
+          roughness: 0.18,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.08
+        });
+        const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x1a1416, roughness: 0.65, metalness: 0.05 });
+        const rosewoodMat = new THREE.MeshStandardMaterial({ color: 0x2a1a15, roughness: 0.52, metalness: 0.06 });
+        const blackMetalMat = new THREE.MeshStandardMaterial({ color: 0x111318, metalness: 0.78, roughness: 0.32 });
+        const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe6eef8, metalness: 0.95, roughness: 0.14 });
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.25 });
+        const pearlMat = new THREE.MeshStandardMaterial({ color: 0xedf2f8, metalness: 0.25, roughness: 0.2 });
+
+        // Body
+        const bodyShape = new THREE.Shape();
+        bodyShape.moveTo(-4.1, 0.0);
+        bodyShape.bezierCurveTo(-4.15, 1.15, -2.95, 1.65, -2.0, 1.18);
+        bodyShape.bezierCurveTo(-1.35, 0.88, -0.82, 1.62, -0.25, 1.32);
+        bodyShape.bezierCurveTo(0.05, 1.15, -0.05, 0.55, -0.2, 0.3);
+        bodyShape.lineTo(-0.2, -0.3);
+        bodyShape.bezierCurveTo(-0.05, -0.55, 0.08, -1.12, -0.28, -1.32);
+        bodyShape.bezierCurveTo(-0.85, -1.6, -1.32, -0.88, -2.02, -1.18);
+        bodyShape.bezierCurveTo(-2.98, -1.62, -4.15, -1.12, -4.1, 0.0);
+
+        const bodyGeo = new THREE.ExtrudeGeometry(bodyShape, {
+          depth: 0.42,
+          bevelEnabled: true,
+          bevelThickness: 0.09,
+          bevelSize: 0.08,
+          bevelSegments: 5,
+          curveSegments: 28
+        });
+        bodyGeo.translate(0, 0, -0.21);
+        guitarGroup.add(new THREE.Mesh(bodyGeo, bodyMat));
+
+        // Neck & Fretboard
+        const neckMesh = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.46, 0.2), darkWoodMat);
+        neckMesh.position.set(2.05, 0, 0.08);
+        guitarGroup.add(neckMesh);
+
+        const fretboardMesh = new THREE.Mesh(new THREE.BoxGeometry(4.62, 0.44, 0.06), rosewoodMat);
+        fretboardMesh.position.set(2.05, 0, 0.2);
+        guitarGroup.add(fretboardMesh);
+
+        const nutMesh = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.46, 0.08), pearlMat);
+        nutMesh.position.set(4.36, 0, 0.22);
+        guitarGroup.add(nutMesh);
+
+        // 22 Frets
+        for (let i = 1; i <= 22; i++) {
+          const t = i / 22;
+          const x = 4.32 - Math.pow(t, 0.88) * 4.42;
+          const fret = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.43, 0.032), chromeMat);
+          fret.position.set(x, 0, 0.242);
+          guitarGroup.add(fret);
+        }
+
+        // Inlays
+        [3, 5, 7, 9, 12, 15, 17, 19, 21].forEach((f) => {
+          const t = (f - 0.5) / 22;
+          const x = 4.32 - Math.pow(t, 0.88) * 4.42;
+          if (f === 12) {
+            [-0.1, 0.1].forEach((yy) => {
+              const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.02, 16), pearlMat);
+              dot.rotation.x = Math.PI / 2;
+              dot.position.set(x, yy, 0.236);
+              guitarGroup.add(dot);
+            });
+          } else {
+            const dot = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 16), pearlMat);
+            dot.rotation.x = Math.PI / 2;
+            dot.position.set(x, 0, 0.236);
+            guitarGroup.add(dot);
+          }
+        });
+
+        // Headstock
+        const hsShape = new THREE.Shape();
+        hsShape.moveTo(0, 0.23);
+        hsShape.lineTo(1.55, 0.56);
+        hsShape.lineTo(2.05, 0.26);
+        hsShape.lineTo(1.05, -0.26);
+        hsShape.lineTo(0, -0.23);
+        hsShape.closePath();
+
+        const hsGeo = new THREE.ExtrudeGeometry(hsShape, {
+          depth: 0.14,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        hsGeo.translate(4.36, 0, 0.02);
+        guitarGroup.add(new THREE.Mesh(hsGeo, blackMetalMat));
+
+        // 6 Tuning Pegs
+        for (let i = 0; i < 6; i++) {
+          const px = 4.62 + i * 0.22;
+          const py = 0.28 + i * 0.052;
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.038, 0.14, 14), chromeMat);
+          post.rotation.x = Math.PI / 2;
+          post.position.set(px, py, 0.19);
+          guitarGroup.add(post);
+
+          const button = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.18, 0.05), chromeMat);
+          button.position.set(px - 0.02, py + 0.19, 0.09);
+          button.rotation.z = -0.22;
+          guitarGroup.add(button);
+        }
+
+        // H-S-H Pickups
+        function addHumbucker(xPos) {
+          const body = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.92, 0.12), blackMetalMat);
+          body.position.set(xPos, 0, 0.31);
+          guitarGroup.add(body);
+          [-0.12, 0.12].forEach((ox) => {
+            for (let s = 0; s < 6; s++) {
+              const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.04, 10), chromeMat);
+              pole.rotation.x = Math.PI / 2;
+              pole.position.set(xPos + ox, -0.3 + s * 0.12, 0.37);
+              guitarGroup.add(pole);
+            }
+          });
+        }
+        addHumbucker(-2.12);
+        addHumbucker(-0.72);
+
+        const midPu = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.88, 0.12), blackMetalMat);
+        midPu.position.set(-1.42, 0, 0.31);
+        guitarGroup.add(midPu);
+        for (let s = 0; s < 6; s++) {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.023, 0.023, 0.04, 10), chromeMat);
+          pole.rotation.x = Math.PI / 2;
+          pole.position.set(-1.42, -0.3 + s * 0.12, 0.37);
+          guitarGroup.add(pole);
+        }
+
+        // Bridge
+        const bridgeBase = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.98, 0.11), blackMetalMat);
+        bridgeBase.position.set(-2.95, 0, 0.31);
+        guitarGroup.add(bridgeBase);
+        for (let s = 0; s < 6; s++) {
+          const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.09, 0.07), chromeMat);
+          saddle.position.set(-2.92, -0.3 + s * 0.12, 0.38);
+          guitarGroup.add(saddle);
+        }
+
+        // Knobs & Switch
+        const volKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.14, 20), blackMetalMat);
+        volKnob.rotation.x = Math.PI / 2;
+        volKnob.position.set(-2.35, -0.82, 0.35);
+        guitarGroup.add(volKnob);
+        const volCap = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 20), goldMat);
+        volCap.rotation.x = Math.PI / 2;
+        volCap.position.set(-2.35, -0.82, 0.425);
+        guitarGroup.add(volCap);
+
+        const toneKnob = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 0.14, 20), blackMetalMat);
+        toneKnob.rotation.x = Math.PI / 2;
+        toneKnob.position.set(-2.9, -1.04, 0.35);
+        guitarGroup.add(toneKnob);
+
+        const swSlot = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.05), blackMetalMat);
+        swSlot.position.set(-1.72, -0.88, 0.32);
+        guitarGroup.add(swSlot);
+        const swTip = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), blackMetalMat);
+        swTip.position.set(-1.62, -0.88, 0.42);
+        guitarGroup.add(swTip);
+
+        // 6 Strings
+        for (let s = 0; s < 6; s++) {
+          const yBridge = -0.3 + s * 0.12;
+          const xPeg = 4.62 + s * 0.22;
+          const yPeg = 0.28 + s * 0.052;
+          const r = 0.014 - s * 0.0014;
+          const start = new THREE.Vector3(-2.92, yBridge, 0.39);
+          const end = new THREE.Vector3(xPeg, yPeg, 0.27);
+          const dist = start.distanceTo(end);
+          const strMesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, dist, 6), chromeMat);
+          strMesh.position.copy(start).add(end).multiplyScalar(0.5);
+          strMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), end.clone().sub(start).normalize());
+          guitarGroup.add(strMesh);
+        }
+
+        // Center
+        const box = new THREE.Box3().setFromObject(guitarGroup);
+        const center = box.getCenter(new THREE.Vector3());
+        guitarGroup.children.forEach((child) => { child.position.sub(center); });
+        guitarGroup.rotation.set(0.18, -0.34, 0.22);
+
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let targetRotX = 0.18;
+        let targetRotY = -0.34;
+        let autoRotate = true;
+        let floatPhase = 0;
+
+        container.addEventListener("pointerdown", (e) => {
+          isDragging = true;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (container.setPointerCapture) container.setPointerCapture(e.pointerId);
+        });
+        window.addEventListener("pointermove", (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetRotY += dx * 0.009;
+          targetRotX = Math.max(-1.25, Math.min(1.25, targetRotX + dy * 0.009));
+        });
+        window.addEventListener("pointerup", () => { isDragging = false; });
+
+        container.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          camera.position.z = Math.max(5.8, Math.min(16.5, camera.position.z + e.deltaY * 0.006));
+        }, { passive: false });
+
+        autoBtn?.addEventListener("click", () => {
+          autoRotate = !autoRotate;
+          autoBtn.textContent = autoRotate ? "Pause Auto-Rotate" : "Play Auto-Rotate";
+        });
+
+        resetBtn?.addEventListener("click", () => {
+          targetRotX = 0.18;
+          targetRotY = -0.34;
+          camera.position.z = 11.4;
+          floatPhase = 0;
+        });
+
+        window.addEventListener("resize", () => {
+          if (!renderer || !camera) return;
+          const nw = container.clientWidth || 800;
+          const nh = container.clientHeight || 460;
+          camera.aspect = nw / nh;
+          camera.updateProjectionMatrix();
+          renderer.setSize(nw, nh);
+        });
+
+        function animateGuitar() {
+          requestAnimationFrame(animateGuitar);
+          if (autoRotate && !isDragging) {
+            floatPhase += 0.012;
+            targetRotY += 0.0045;
+            guitarGroup.position.y = Math.sin(floatPhase) * 0.18;
+          }
+          guitarGroup.rotation.x += (targetRotX - guitarGroup.rotation.x) * 0.08;
+          guitarGroup.rotation.y += (targetRotY - guitarGroup.rotation.y) * 0.08;
+          renderer.render(scene, camera);
+        }
+        animateGuitar();
+      }
+
+      /* -----------------------------------------
+         8. Pure Text-Free 18-Photo 3D Gallery
+      ----------------------------------------- */
+      const PHOTOS = [
+        { src: "assets/1000041832.jpg", fallbacks: ["1000041832.jpg"] },
+        { src: "assets/1000040930.jpg", fallbacks: ["1000040930.jpg"] },
+        { src: "assets/1000040927.jpg", fallbacks: ["1000040927.jpg"] },
+        { src: "assets/1000031681.jpg", fallbacks: ["1000031681.jpg"] },
+        { src: "assets/1000022317.jpg", fallbacks: ["1000022317.jpg"] },
+        { src: "assets/b62acd87-5c09-4649-80b8-65fc91de3fcc-1_all_3348.jpg", fallbacks: ["b62acd87-5c09-4649-80b8-65fc91de3fcc-1_all_3348.jpg"] },
+        { src: "assets/1000018224.jpg", fallbacks: ["1000018224.jpg"] },
+        { src: "assets/1000052699.png", fallbacks: ["1000052699.png"] },
+        { src: "assets/1000057907.jpg", fallbacks: ["1000057907.jpg"] },
+        { src: "assets/1000090182.png", fallbacks: ["1000090182.png"] },
+        { src: "assets/1000207874.jpg", fallbacks: ["1000207874.jpg"] },
+        { src: "assets/1000090161.jpg", fallbacks: ["1000090161.jpg"] },
+        { src: "assets/1000052697.png", fallbacks: ["1000052697.png"] },
+        { src: "assets/1000079889.jpg", fallbacks: ["1000079889.jpg"] },
+        { src: "assets/1000076564.jpg", fallbacks: ["1000076564.jpg"] },
+        { src: "assets/1000220832.jpg", fallbacks: ["assets/1000220832.heic", "1000220832.jpg", "1000220832.heic"] },
+        { src: "assets/1000234959.jpg", fallbacks: ["assets/1000234959.heic", "1000234959.jpg", "1000234959.heic"] },
+        { src: "assets/1000239627.jpg", fallbacks: ["assets/1000239627.heic", "1000239627.jpg", "1000239627.heic"] }
+      ];
+
+      const orbitRing = document.getElementById("orbit-ring");
+      const btnPrev = document.getElementById("orbit-prev");
+      const btnNext = document.getElementById("orbit-next");
+      const btnAuto = document.getElementById("orbit-toggle-auto");
+      const iconPause = document.getElementById("orbit-icon-pause");
+      const iconPlay = document.getElementById("orbit-icon-play");
+
+      const total = PHOTOS.length;
+      const step = 360 / total;
+      let angle = 0;
+      let autoRotate = true;
+      let isHovered = false;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartAngle = 0;
+      let moved = false;
+      let activeIndex = 0;
+
+      function getRadius() {
+        return window.innerWidth < 1024 ? 760 : 880;
+      }
+
+      function layoutOrbit() {
+        if (!orbitRing) return;
+        const cards = orbitRing.querySelectorAll(".orbit-card");
+        const isMobile = window.innerWidth < 768;
+
+        if (isMobile) {
+          orbitRing.style.transform = "none";
+          const currentIdx = ((Math.round(-angle / step) % total) + total) % total;
+          cards.forEach((card, i) => {
+            let diff = i - currentIdx;
+            if (diff > total / 2) diff -= total;
+            if (diff < -total / 2) diff += total;
+
+            if (diff === 0) {
+              card.style.transform = "translate(-50%, -50%) translateZ(0px) scale(1)";
+              card.style.opacity = "1";
+              card.style.zIndex = "30";
+              card.style.pointerEvents = "auto";
+            } else if (diff === -1) {
+              card.style.transform = "translate(-50%, -50%) translateX(-92%) translateZ(-120px) rotateY(22deg) scale(0.84)";
+              card.style.opacity = "0.28";
+              card.style.zIndex = "15";
+              card.style.pointerEvents = "none";
+            } else if (diff === 1) {
+              card.style.transform = "translate(-50%, -50%) translateX(92%) translateZ(-120px) rotateY(-22deg) scale(0.84)";
+              card.style.opacity = "0.28";
+              card.style.zIndex = "15";
+              card.style.pointerEvents = "none";
+            } else {
+              card.style.transform = "translate(-50%, -50%) translateZ(-260px) scale(0.6)";
+              card.style.opacity = "0";
+              card.style.zIndex = "1";
+              card.style.pointerEvents = "none";
+            }
+          });
+          return;
+        }
+
+        const r = getRadius();
+        cards.forEach((card, i) => {
+          card.style.opacity = "1";
+          card.style.zIndex = "";
+          card.style.pointerEvents = "auto";
+          card.style.transform = `rotateY(${i * step}deg) translateZ(${r}px)`;
+        });
+        orbitRing.style.transform = `rotateY(${angle}deg)`;
+      }
+
+      function attachImageFallback(img, fb, photo) {
+        img.dataset.fbIndex = "0";
+        img.addEventListener("error", () => {
+          const list = photo.fallbacks || [];
+          const idx = Number(img.dataset.fbIndex || 0);
+          if (idx < list.length) {
+            img.dataset.fbIndex = String(idx + 1);
+            img.src = list[idx];
+            return;
+          }
+          img.classList.add("hidden");
+          fb.classList.remove("hidden");
+        });
+      }
+
+      PHOTOS.forEach((photo, idx) => {
+        const card = document.createElement("div");
+        card.className = "orbit-card group cursor-pointer";
+        card.innerHTML = `
+          <img src="${photo.src}" alt="" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+          <div class="fallback-card hidden absolute inset-0 bg-gradient-to-br from-[#121826]/85 via-[#0b0f18]/90 to-[#06070a]/95 border border-silverIce/15"></div>
+        `;
+        const img = card.querySelector("img");
+        const fb = card.querySelector(".fallback-card");
+        attachImageFallback(img, fb, photo);
+        card.addEventListener("click", () => {
+          if (moved) return;
+          openLightbox(idx);
+        });
+        orbitRing?.appendChild(card);
+      });
+
+      layoutOrbit();
+      window.addEventListener("resize", layoutOrbit);
+
+      if (orbitRing) {
+        orbitRing.addEventListener("mouseenter", () => { isHovered = true; });
+        orbitRing.addEventListener("mouseleave", () => { isHovered = false; });
+
+        const startDrag = (clientX) => {
+          isDragging = true;
+          moved = false;
+          dragStartX = clientX;
+          dragStartAngle = angle;
+          orbitRing.classList.add("is-dragging");
+        };
+        const moveDrag = (clientX) => {
+          if (!isDragging) return;
+          const dx = clientX - dragStartX;
+          if (Math.abs(dx) > 5) moved = true;
+          angle = dragStartAngle + dx * 0.28;
+          orbitRing.style.transform = `rotateY(${angle}deg)`;
+        };
+        const endDrag = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          orbitRing.classList.remove("is-dragging");
+          if (window.innerWidth < 768) {
+            angle = Math.round(angle / step) * step;
+          }
+          layoutOrbit();
+          setTimeout(() => { moved = false; }, 60);
+        };
+
+        orbitRing.addEventListener("mousedown", (e) => startDrag(e.clientX));
+        window.addEventListener("mousemove", (e) => moveDrag(e.clientX));
+        window.addEventListener("mouseup", endDrag);
+        orbitRing.addEventListener("touchstart", (e) => startDrag(e.touches[0].clientX), { passive: true });
+        orbitRing.addEventListener("touchmove", (e) => moveDrag(e.touches[0].clientX), { passive: true });
+        orbitRing.addEventListener("touchend", endDrag);
+      }
+
+      btnPrev?.addEventListener("click", () => {
+        angle += step;
+        layoutOrbit();
+      });
+      btnNext?.addEventListener("click", () => {
+        angle -= step;
+        layoutOrbit();
+      });
+      btnAuto?.addEventListener("click", () => {
+        autoRotate = !autoRotate;
+        iconPause?.classList.toggle("hidden", !autoRotate);
+        iconPlay?.classList.toggle("hidden", autoRotate);
+        btnAuto.setAttribute("aria-label", autoRotate ? "Pause" : "Play");
+      });
+
+      setInterval(() => {
+        if (autoRotate && !isHovered && !isDragging) {
+          angle -= step;
+          layoutOrbit();
+        }
+      }, 3600);
+
+      /* -----------------------------------------
+         9. Fullscreen 3D Lightbox (Text-Free)
+      ----------------------------------------- */
+      const lightbox = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lb-img");
+      const lbFb = document.getElementById("lb-fallback");
+      const lbClose = document.getElementById("lb-close");
+      const lbPrev = document.getElementById("lb-prev");
+      const lbNext = document.getElementById("lb-next");
+
+      function renderLightbox() {
+        lbImg.classList.remove("hidden");
+        lbFb.classList.add("hidden");
+        lbImg.src = PHOTOS[activeIndex].src;
+      }
+
+      lbImg?.addEventListener("error", () => {
+        lbImg.classList.add("hidden");
+        lbFb.classList.remove("hidden");
+      });
+
+      function openLightbox(idx) {
+        activeIndex = idx;
+        renderLightbox();
+        lightbox?.classList.remove("hidden");
+        lightbox?.classList.add("flex");
+        requestAnimationFrame(() => lightbox?.classList.add("is-open"));
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox?.classList.remove("is-open");
+        setTimeout(() => {
+          lightbox?.classList.add("hidden");
+          lightbox?.classList.remove("flex");
+          document.body.style.overflow = "";
+        }, 250);
+      }
+
+      lbClose?.addEventListener("click", closeLightbox);
+      lbPrev?.addEventListener("click", () => {
+        activeIndex = (activeIndex - 1 + total) % total;
+        renderLightbox();
+      });
+      lbNext?.addEventListener("click", () => {
+        activeIndex = (activeIndex + 1) % total;
+        renderLightbox();
+      });
+      lightbox?.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox || lightbox.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") {
+          activeIndex = (activeIndex - 1 + total) % total;
+          renderLightbox();
+        }
+        if (e.key === "ArrowRight") {
+          activeIndex = (activeIndex + 1) % total;
+          renderLightbox();
+        }
+      });
+
+      /* -----------------------------------------
+         10. Copy Email to Clipboard
+      ----------------------------------------- */
+      document.getElementById("copy-email-btn")?.addEventListener("click", () => {
+        const email = "manideepyadav58@gmail.com";
+        const temp = document.createElement("textarea");
+        temp.value = email;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("Email copied to clipboard");
+        } catch (err) {
+          showToast(email);
+        }
+        document.body.removeChild(temp);
+      });
+
+      /* Initialize */
+      resizeCanvas();
+      initParticles();
+      animateCanvas();
+      initUravasiGuitar();
+    })();
+  </script>
 </body>
 </html>
+```
