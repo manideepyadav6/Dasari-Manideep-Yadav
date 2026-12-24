@@ -105,7 +105,7 @@ a,button{font:500 1rem "Inter Tight",sans-serif;border-radius:99px;padding:13px 
 <section class="dark"><h2>My <em>stack</em></h2><div class="grid"><span>Premiere Pro</span><span>CapCut</span><span>VN</span><span>Canva</span><span>Blender</span><span>Social strategy</span></div></section>
 <section style="padding:0">
   <div class="wall" aria-hidden="true"></div>
-  <div class="label"><h2>Things I <em>made</em></h2><p>Books, films, music and social media</p></div>
+  <div class="label"><h2>Things I <em>made</em></h2><p>Books, films, music, social media, web development, PWA apps and 3D modelling</p></div>
 </section>
 <section id="pond"><canvas id="water" aria-label="A pond with a golden fish that swims to your touch"></canvas></section>
 <section><h2>The Fish and<br>the <em>Water</em><b>.</b></h2><p>The Depths of Love, by Deep. A non-fiction allegory on emotion, connection and love. Published October 2026.</p><a href="https://store.pothi.com/book/dasari-mandieep-yadav-the-fish-and-the-water/" target="_blank" rel="noopener">Buy on Pothi.com</a><a href="https://www.amazon.in/s?k=The+Fish+and+the+Water+Dasari+Manideep+Yadav" target="_blank" rel="noopener">Buy on Amazon KDP</a></section>
@@ -121,8 +121,8 @@ a,button{font:500 1rem "Inter Tight",sans-serif;border-radius:99px;padding:13px 
 <button id="play">Play reel</button>
 <script>
 const main=document.querySelector('main'),secs=[...document.querySelectorAll('section')];
-const wall=document.querySelector('.wall'),names=['The Fish and the Water','NSS reels','Event films','Cinematic stories','URAVASI','75,000+ views'],cols=['#ffd23f','#ff8fab','#a9a6ff','#8ee3c2','#fff'];
-for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=names[i%6];s.style.setProperty('--c',cols[i%5]);wall.appendChild(s)}
+const wall=document.querySelector('.wall'),names=['The Fish and the Water','NSS reels','Event films','Cinematic stories','URAVASI','75,000+ views','Web development','PWA apps','3D modelling'],cols=['#ffd23f','#ff8fab','#a9a6ff','#8ee3c2','#fff'];
+for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent=names[i%names.length];s.style.setProperty('--c',cols[i%5]);wall.appendChild(s)}
 function count(el){const to=+el.dataset.to,t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=Math.round(to*(1-(1-k)**4)).toLocaleString('en-US')+'+';if(k<1)requestAnimationFrame(f)})(t0)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting;if(on&&!e.target.classList.contains('on')){const n=e.target.querySelector('.num');if(n)count(n)}e.target.classList.toggle('on',on)}),{root:main,threshold:.5});
 secs.forEach(s=>io.observe(s));
@@ -156,7 +156,7 @@ g.textAlign='center';g.fillStyle='#fff';g.font='800 '+Math.min(W*.18,110)+'px "I
 if(t>1.5&&t<2.7){g.fillText('Into the',W/2,H*.3);g.fillText('deep',W/2,H*.42)}
 if(t>3.1){const e=1-(1-clamp((t-3.1)/.6))**3;g.globalAlpha=e;g.fillText('DEEP',W/2,H*.86-e*H*.04);g.globalAlpha=1}
 if(!still&&t<6)raf=requestAnimationFrame(frame)})(t0)}
-let seen=false;new IntersectionObserver(es=>{const v=es[0].intersectionRatio>=.6;if(v&&!seen){seen=true;splash()}else if(!es[0].isIntersecting){seen=false}},{root:main,threshold:[0,.6]}).observe(dive);
+let seen=false;new IntersectionObserver(es=>{const v=es[0].intersectionRatio>=.6;if(v&&!seen){seen=true;splash()}else if(!es[0].isIntersecting){seen=false;cancelAnimationFrame(raf);g.clearRect(0,0,sea.width,sea.height)}},{root:main,threshold:[0,.6]}).observe(dive);
 dive.onclick=splash;
 const pond=document.getElementById('pond'),wc=document.getElementById('water'),w=wc.getContext('2d');
 let food=[],words=[],eaten=0,PW,PH,rings=[],target=null,pr,seenPond=false;const fish={x:0,y:0,a:0,trail:[]};
@@ -211,7 +211,8 @@ const w=buddy.offsetWidth,bh=buddy.offsetHeight,at=s=>s&&s[2]?(innerWidth-w)/2:i
 const last=j===secs.length-1&&k>0,lift=Math.sin(Math.PI*k)*innerHeight*(last?.75:.3);
 buddy.style.transform=`translate(${xa+(xb-xa)*e}px,${innerHeight-bh-12-lift}px)`;
 const air=A||B?sm(.03,.25,k)*(1-sm(.75,.97,k)):0;
-set(imA,A&&A[1],1-sm(.03,.25,k));set(imB,B&&B[1],sm(.75,.97,k));set(imAir,last?'fly':'fall',air)}
+set(imA,A&&A[1],1-sm(.03,.25,k));set(imB,B&&B[1],sm(.75,.97,k));set(imAir,last?'fly':'fall',air);
+buddy.style.visibility=(k>0&&secs[j].id==='dive')||(secs[i].id==='dive'&&k<.7)?'hidden':'visible'}
 const queue=()=>{if(!queued){queued=true;requestAnimationFrame(place)}};
 main.addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);place();
 const bar=document.getElementById('bar'),count_=document.getElementById('count');
